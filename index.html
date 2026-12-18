@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maharashtra Onion Market Analysis</title>
+  <meta name="description" content="An exploratory analysis of onion arrivals and modal prices across Maharashtra markets using BigQuery SQL and Excel.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #f7f6f2;
+      --text: #242820;
+      --muted: #77796f;
+      --accent: #68764b;
+      --line: #deded5;
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      padding: 24px 8%;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 13px;
+    }
+
+    .hero {
+      padding: 100px 8% 90px;
+      max-width: 1100px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.1;
+      max-width: 850px;
+      margin: 24px 0;
+      font-weight: 500;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 17px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .meta div {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    section {
+      padding: 75px 8%;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 35px;
+    }
+
+    .question {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      padding: 30px;
+      max-width: 850px;
+      font-family: Georgia, serif;
+      font-size: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border: 1px solid var(--line);
+    }
+
+    .card small {
+      color: var(--accent);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      margin: 12px 0;
+      font-weight: 500;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .tools span {
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      font-size: 13px;
+      background: white;
+    }
+
+    footer {
+      padding: 30px 8%;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 15px 0 0;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 8%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MARKET INTELLIGENCE / INDIA</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Data Analytics / Market Intelligence</div>
+
+    <h1>Understanding Maharashtra's Onion Market</h1>
+
+    <p>
+      An exploratory analysis investigating the relationship between
+      onion arrivals and modal prices across selected agricultural
+      markets in Maharashtra, India.
+    </p>
+
+    <div class="meta">
+      <div>
+        <strong>Study period</strong>
+        January 2022 – October 2025
+      </div>
+      <div>
+        <strong>Commodity</strong>
+        Onion
+      </div>
+      <div>
+        <strong>Geography</strong>
+        Maharashtra, India
+      </div>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="eyebrow">01 / Project overview</div>
+    <h2 class="section-heading">The business problem</h2>
+
+    <p class="intro">
+      Agricultural market prices fluctuate due to several factors.
+      This project examines whether changes in the volume of onions
+      arriving at wholesale markets are associated with changes
+      in modal prices.
+    </p>
+
+    <div class="question">
+      Is there a measurable relationship between monthly onion
+      arrivals and modal prices across Maharashtra's agricultural markets?
+    </div>
+  </section>
+
+  <section id="methodology">
+    <div class="eyebrow">02 / Analytical approach</div>
+    <h2 class="section-heading">From raw data to insights</h2>
+
+    <p class="intro">
+      The analysis uses market-level monthly aggregations to examine
+      price and arrival patterns, followed by correlation analysis
+      across individual markets.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <small>01 / DATA</small>
+        <h3>Data preparation</h3>
+        <p>
+          Collection and preparation of onion price and arrival
+          records from CEDA.
+        </p>
+      </div>
+
+      <div class="card">
+        <small>02 / SQL</small>
+        <h3>Data analysis</h3>
+        <p>
+          Monthly aggregation and joining of price and arrival
+          observations using BigQuery.
+        </p>
+      </div>
+
+      <div class="card">
+        <small>03 / EXCEL</small>
+        <h3>Visual exploration</h3>
+        <p>
+          PivotTables, scatter plots, monthly trend charts and
+          market-level correlation analysis.
+        </p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <span>BigQuery SQL</span>
+      <span>Microsoft Excel</span>
+      <span>CEDA Data</span>
+    </div>
+  </section>
+
+  <section id="findings">
+    <div class="eyebrow">03 / Findings</div>
+    <h2 class="section-heading">What does the data tell us?</h2>
+
+    <p class="intro">
+      The combined analysis indicates virtually no linear
+      relationship between arrivals and modal prices.
+      Individual market correlations, however, show variation
+      in both direction and strength.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <small>OVERALL ANALYSIS</small>
+        <h3>0.0002</h3>
+        <p>R-squared from the combined scatter plot.</p>
+      </div>
+
+      <div class="card">
+        <small>NEGATIVE CORRELATION</small>
+        <h3>-0.4011</h3>
+        <p>Pune (Khadiki) recorded the strongest negative correlation.</p>
+      </div>
+
+      <div class="card">
+        <small>POSITIVE CORRELATION</small>
+        <h3>+0.1962</h3>
+        <p>Mangal Wedha recorded the strongest positive correlation.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Maharashtra Onion Market Analysis · Data Analytics Portfolio Project
+</footer>
+
+</body>
+</html>
