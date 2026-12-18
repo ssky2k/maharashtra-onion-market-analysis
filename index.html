@@ -373,6 +373,71 @@
   </ul>
 </section>
 
+  
+<section id="methodology" class="section">
+  <h2>Data Extraction & Methodology</h2>
+
+  <p>
+    The analysis uses historical onion price and arrival data extracted
+    from the Centre for Economic Data and Analysis (CEDA) API. Data
+    acquisition, coverage assessment, reconciliation and analysis were
+    carried out using Python, Power Query, BigQuery SQL and Microsoft Excel.
+  </p>
+
+  <h3>1. Data Extraction</h3>
+  <ul>
+    <li>Extracted historical onion price and arrival records through the CEDA API.</li>
+    <li>Initially targeted 57 agricultural markets across three Maharashtra districts: Nashik, Pune and Solapur.</li>
+    <li>Retrieved separate datasets containing daily modal prices and reported arrival quantities.</li>
+    <li>Covered the period January 2022 to October 2025.</li>
+  </ul>
+
+  <h3>2. Data Quality & Coverage Assessment</h3>
+  <ul>
+    <li>Used Python to automate dataset inspection and assess record counts, date coverage, market availability and data completeness.</li>
+    <li>Used Power Query to reconcile the initial list of 57 target markets against the price and arrival datasets.</li>
+    <li>Identified 44 markets with records in both datasets and 13 markets with no records in either dataset.</li>
+    <li>Compared market-level reporting coverage to identify gaps and inconsistencies between price and arrival records.</li>
+    <li>Applied data availability and coverage checks to narrow the analysis to 16 markets with usable data for further analysis.</li>
+  </ul>
+
+  <h3>3. Data Aggregation & Preparation</h3>
+  <ul>
+    <li>Loaded the selected price and arrival datasets into Google BigQuery.</li>
+    <li>Used SQL to aggregate daily modal prices into monthly average prices for each market.</li>
+    <li>Summed daily arrival quantities to calculate monthly arrivals for each market.</li>
+    <li>Joined the monthly datasets using market ID and month to create a combined market-level dataset.</li>
+    <li>Used matched market-month observations for subsequent correlation analysis.</li>
+  </ul>
+
+  <h3>4. Exploratory Analysis</h3>
+  <ul>
+    <li>Used Excel PivotTables to examine monthly and annual patterns in prices and arrivals.</li>
+    <li>Created scatter plots to examine the overall relationship between monthly arrivals and modal prices.</li>
+    <li>Calculated Pearson correlation coefficients separately for each of the 16 markets.</li>
+    <li>Compared market-level results and examined selected markets in greater detail using monthly trend charts.</li>
+  </ul>
+
+  <h3>Tools & Technologies</h3>
+  <ul>
+    <li><strong>CEDA API:</strong> Historical data extraction.</li>
+    <li><strong>Python:</strong> Automated data inspection and coverage assessment.</li>
+    <li><strong>Power Query:</strong> Market-level data reconciliation and availability checks.</li>
+    <li><strong>Google BigQuery SQL:</strong> Monthly aggregation and dataset joining.</li>
+    <li><strong>Microsoft Excel:</strong> PivotTables, correlation analysis and visualisation.</li>
+  </ul>
+
+  <h3>Data Considerations & Limitations</h3>
+  <ul>
+    <li>The analysis includes 16 markets selected after assessing data availability and coverage.</li>
+    <li>Not every market has a complete record for every month in the study period.</li>
+    <li>Months without matching price and arrival records were treated as missing observations, not zero arrivals.</li>
+    <li>Monthly average modal prices are unweighted averages of the available daily modal prices.</li>
+    <li>Arrival quantities are expressed in metric tonnes (MT), while modal prices are expressed in ₹ per quintal.</li>
+    <li>Correlation indicates association and does not establish causation.</li>
+  </ul>
+</section>
+
 </main>
 
 <footer>
