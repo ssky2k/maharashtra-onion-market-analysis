@@ -394,11 +394,10 @@
 
   <h3>2. Data Quality & Coverage Assessment</h3>
   <ul>
-    <li>Used Python to automate dataset inspection and assess record counts, date coverage, market availability and data completeness.</li>
-    <li>Used Power Query to reconcile the initial list of 57 target markets against the price and arrival datasets.</li>
-    <li>Identified 44 markets with records in both datasets and 13 markets with no records in either dataset.</li>
-    <li>Compared market-level reporting coverage to identify gaps and inconsistencies between price and arrival records.</li>
-    <li>Applied data availability and coverage checks to narrow the analysis to 16 markets with usable data for further analysis.</li>
+    <li>Used Python to establish a connection with the CEDA API using an API key and programmatically extract historical onion price and arrival data.</li>
+    <li>Used Power Query to reconcile the initial list of 57 target markets across Nashik, Pune and Solapur against the extracted price and arrival datasets.</li>
+    <li>Compared market availability across both datasets to identify markets with missing price records, arrival records or both.</li>
+    <li>Applied data availability and reporting coverage checks to narrow the dataset to 16 markets with usable price and arrival data for further analysis.</li>
   </ul>
 
   <h3>3. Data Aggregation & Preparation</h3>
